@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suivi de dossiers administratifs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🗂️ Suivi de dossiers administratifs</h1>
+    <p class="sous-titre">Tes dossiers restent dans ce navigateur. Exporte-les pour les sauvegarder.</p>
+  </header>
+
+  <section id="resume" class="resume" aria-live="polite"></section>
+
+  <section class="barre">
+    <input id="recherche" type="search" placeholder="🔎 Rechercher (nom, organisme, document…)" aria-label="Rechercher">
+    <select id="filtre-statut" aria-label="Filtrer par statut">
+      <option>Tous</option>
+    </select>
+    <button id="btn-nouveau" type="button">➕ Nouveau dossier</button>
+    <button id="btn-exporter" type="button">⬇️ Exporter</button>
+    <label class="bouton">⬆️ Importer<input id="fichier-import" type="file" accept="application/json,.json" hidden></label>
+  </section>
+
+  <main id="liste" class="liste"></main>
+
+  <dialog id="dialogue">
+    <form id="formulaire" method="dialog">
+      <h2 id="titre-formulaire">Nouveau dossier</h2>
+      <label>Nom du dossier *<input name="nom" required></label>
+      <label>Organisme<input name="organisme" placeholder="CAF, impôts, CPAM…"></label>
+      <label>Situation<textarea name="situation" rows="2"></textarea></label>
+      <label>Documents nécessaires <small>(un par ligne)</small><textarea name="docsNecessaires" rows="3"></textarea></label>
+      <label>Documents manquants <small>(un par ligne)</small><textarea name="docsManquants" rows="3"></textarea></label>
+      <div class="ligne">
+        <label>Date limite<input name="dateLimite" type="date"></label>
+        <label>Statut<select name="statut"></select></label>
+      </div>
+      <label>Prochaine action<input name="prochaineAction"></label>
+      <p id="erreurs" class="erreurs" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="btn-annuler">Annuler</button>
+        <button type="submit" id="btn-enregistrer">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="dossiers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
