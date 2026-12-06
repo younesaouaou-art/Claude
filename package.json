@@ -1,0 +1,9 @@
+{
+  "name": "second-cerveau",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Second cerveau de YOUSEI : suivi de dossiers administratifs",
+  "scripts": {
+    "test": "node --test"
+  }
+}
